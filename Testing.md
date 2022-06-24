@@ -3,10 +3,12 @@ As this project is all about doing things 'the right way', we take our testing s
 - back-end API testing
 - end-to-end (e2e) testing
 
-## Front-end unit testing with React's testing library (`from "@testing-library/react"`)
+## Front-end unit testing
+For these, we use React's testing library (`from "@testing-library/react"`).
 The purpose of these tests is to ensure that every component being rendered does so as intended. This means that given certain props (or in some cases none), the component renders the correct information. We must also ensure that certain functions are called when certain buttons are pressed etc.
 
-#### Testing presence of text on screen (basic rendering)
+#### Basic rendering
+Testing presence of text on screen:
 ```
 it('renders some text', async () => {
   const { findByText } = render(
@@ -21,7 +23,8 @@ it('renders some text', async () => {
 ```
 Notice that you can choose whether you want the text to be exact or simply contain some substring (exact is optional, so if you want the exact string you can just use `findByText` with 1 argument.
 
-#### Testing running of a function (button clicks):
+#### Button clicks/function calls
+Testing running of a function/button click:
 ```
 it("when button is clicked, call handleClick", async () => {
   const doTheThing = jest.fn()
