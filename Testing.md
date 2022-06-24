@@ -1,4 +1,3 @@
-# Testing
 As this project is all about doing things 'the right way', we take our testing seriously. So seriously in fact, that the majority of the code base is dedicated to testing. This is because we have 3 different instances of automated tests to help ensure the quality of our work: 
 - front-end unit testing
 - back-end API testing
