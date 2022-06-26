@@ -169,7 +169,7 @@ def insert_data():
     )
 ```
 
-### Test coverage
+## Test coverage
 I hope you are comfortable with the topics of this document, because without proper understanding of our testing workflow it will be difficult to contribute adequately to the project! This is due to the fact that we enforce a certain level of code coverage that tests should cover in order to pass the CI (continuous integration) pipeline. Fortunately, you can easily check your tests' code coverage by running the following:
 - React (from react container root)
 	- `npm run test:coverage`
