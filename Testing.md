@@ -6,8 +6,10 @@ As this project is all about doing things 'the right way', we take our testing s
 ## Front-end unit testing
 - `npm run test` (from the react container entrypoint)
 
-For these, we use React's testing library (`from "@testing-library/react"`).
+For these, we use React's testing library (`from "@testing-library/react"`). 
 The purpose of these tests is to ensure that every component being rendered does so as intended. This means that given certain props (or in some cases none), the component renders the correct information. We must also ensure that certain functions are called when certain buttons are pressed etc.
+
+- https://testing-library.com/docs/react-testing-library/intro/
 
 #### Basic rendering
 Testing presence of text on screen:
@@ -127,6 +129,8 @@ As you can see, in the event where the prop is a known type (in this case, a lis
 For these, we use snapshot testing for Django (`from snapshottest.django import TestCase`)
 The purpose of these tests is to make sure our graphql endpoints are returning the proper response given any request. These should be located in a `tests` folder in the app being tested. In Django, the naming convention for tests is that the test suite file MUST start with 'test'. In our case, we have 2 different test suites for the GraphQL schemas (queries and mutations, named `test_queries` and `test_mutations`). 
 
+- https://docs.graphene-python.org/projects/django/en/latest/testing/
+
 Sometimes, you will need to create backend functions that are not directly part of GraphQL (like helpers or other utils). In this case, to create a new test suite, you can do so following Django's standard.
 
 Snapshot testing is simple and powerful, but can also be useless if we are not careful. The idea is to run the given code and create a snapshot of the output. In the future, the test will not pass if the output of the function is not what has been previously stored in the snapshot. Snapshots are automatically managed by the library, and are created for the first time when a test is first run. In the event where you run a test for the first time and the output is wrong (often because the test itself was badly written), you can update the snapshot by running the test command with an extra `--snapshot-update` flag. ***Make sure the output of the snapshot is correct before pushing changes, otherwise the test will be useless!***
@@ -167,6 +171,102 @@ def insert_data():
         title="Test1",  
         description="My first test!""
     )
+```
+
+## E2E testing
+
+Finally we have end-to-end testing (aka e2e).
+- `npm run cy:open` (from the react container entrypoint, to open cypress)
+- `npm run cy:e2e` (from the react container entrypoint, to only run the tests)
+
+Unlike the unit tests from previous sections, e2e testing is a form of integration testing, which aims to make sure that all of our components (or units) all work together as expected (now that we know each of them function individually). These tests are *completely* separate from our frontend source code (as you may have noticed, the e2e tests located in `jsuite-frontend/cypress/e2e` are written in vanilla JS.) Your tests belong in the e2e folder, with a sub folder for whichever app you are working on.
+
+#### Writing tests
+Cypress test suites must all start with the 'describe' function. Optionally, you can define functions to be run before every test in the suite (with 'beforeEach'). Anyway, I will stop with these very specific definitions for now, as the Cypress documentation is quite extensive and of high quality. *An important thing to note is that for Cypress tests to work, you must make sure to have ids on your html elements, so that Cypress can access them.*
+- https://docs.cypress.io
+I will still give you an example though:
+```
+/// <reference types="cypress" />
+
+describe('your page', () => {
+
+	const apiUrl = Cypress.env('apiUrl') + '/recipes';
+	
+	  
+	beforeEach(() => {
+		cy.intercept('POST', apiUrl, (req) => {
+			if (hasOperationName(req, 'MyOperationName')) {
+				req.alias = 'AllObjectsResponse'
+				req.reply({ fixture: 'Objects/allObjects'})
+			}
+		})
+	})
+	  
+	it('prompts the user to select an item', () => {	
+		cy.visit('/yourapp')		
+		cy.get('[id=select-item-prompt]').should('have.text', 'Please select an item (or insert a new one if you have none!)')	
+	})
+		
+	it('renders a selector button for each item', () => {	
+		cy.visit('/yourapp')		
+		cy.get('[id=selector-button-1]').should('have.text', 'Cypress Mock Item')		
+		cy.get('[id=selector-button-2]').should('have.text', 'Cypress Mock Item 2')	
+	})
+		
+	it('renders item information if selector button pressed', () => {	
+		cy.visit('/yourapp')	
+		cy.get('[id=selector-button-1]').click()	
+		cy.get('[id=item-view]')	
+		.invoke('text')
+		.should('contain', "Cypress UNIVERSAL item")
+		.should('contain', "This is for Cypress e2e tests~")	
+	})
+})
+```
+Here, notice that each tests would make use of several components. For example, the selector buttons and the view are two separate components, and we are checking to see that once a selector button is pressed, the view will display the appropariate item.
+***Cypress provides a very cool GUI toolkit which helps you debug your e2e tests and show exactly what is going on and what the tests are looking for, based on the code you wrote. I encourage you to use it if tests are not behaving like you expect them to. ***
+
+#### Intercepting requests
+Because this is a testing tool, we do not want to make actual requests to the back-end. Instead, we use Cypress's `intercept` function, to intercept any outgoing requests:
+```
+beforeEach(() => {
+	cy.intercept('POST', requestURL, (req) => {
+		if (hasOperationName(req, 'MyOperationName')) {
+			req.alias = 'AllObjectsResponse'
+			req.reply({ fixture: 'Objects/allObjects'})
+		}
+	})
+})
+```
+*Here, operation name is the name given to the query when it is made. For example, in a component I may make the query as follows*:
+```
+export const ALL_RECIPES_QUERY = gql`
+	query MyOperationName{
+		allObjects {
+			id
+			title
+		}
+	}
+`;
+```
+
+#### Using mock data with intercepts
+As you may have noticed in the previous section, when we intercept a request, we can also reply with some expected response (hence the importance of solid backend unit testing). We can store this expected response in the fixtures folder. In this case, the fixture used will be `Objects/allObjects.json`, which may look something like this:
+```
+{
+	"data": {
+		"allObjects": [
+			{		
+				"id": "1",
+				"title": "Cypress Mock Object"
+			},			
+			{			
+				"id": "2",				
+				"title": "Cypress Mock Object 2"
+			}			
+		]	
+	}
+}
 ```
 
 ## Test coverage
