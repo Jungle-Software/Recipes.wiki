@@ -179,6 +179,8 @@ Finally we have end-to-end testing (aka e2e).
 - `npm run cy:open` (from the react container entrypoint, to open cypress)
 - `npm run cy:e2e` (from the react container entrypoint, to only run the tests)
 
+*If these commands do not work in the container, try running them from your device.*
+
 Unlike the unit tests from previous sections, e2e testing is a form of integration testing, which aims to make sure that all of our components (or units) all work together as expected (now that we know each of them function individually). These tests are *completely* separate from our frontend source code (as you may have noticed, the e2e tests located in `jsuite-frontend/cypress/e2e` are written in vanilla JS.) Your tests belong in the e2e folder, with a sub folder for whichever app you are working on.
 
 #### Writing tests
