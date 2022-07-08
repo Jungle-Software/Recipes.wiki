@@ -7,7 +7,7 @@ The backend, which deals with communicating with the database and providing logi
 For this project we use Django on the server side with GraphQL as the query language for our API. Everything that has to do with storing and retrieving data passes through here. 
 
 - https://docs.djangoproject.com/en/4.0/
-- https://docs.graphene-python.org/projects/django/en/latest/
+- https://docs.graphene-python.org/en/v2.1.9/api/
 
 As you will see, most of our codebase respects the standards found in the docs. In some cases, we have moved around some stuff to be more clear (especially in the case of Graphene). However, you will find most code to be self documenting, especially in the backend.
 
