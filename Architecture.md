@@ -15,6 +15,7 @@ As you will see, most of our codebase respects the standards found in the docs. 
 #### Frontend
 In the frontend we use React (and React Router), with Bootstrap and Styled Components for aesthetics. One important thing to note is that this project uses Typescript and not vanilla Javascript. If you are not familiar with Typescript, I highly recommend you read up on it quickly. Essentially, it just means that our code is more 'explicit', in that Typescript is a strongly typed programming language unlike Javascript.
 
+- https://react-typescript-cheatsheet.netlify.app/docs/basic/setup/
 - https://reactrouter.com/docs/en/v6
 - https://getbootstrap.com/docs/5.0/getting-started/introduction/
 
