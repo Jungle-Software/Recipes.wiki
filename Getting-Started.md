@@ -14,6 +14,8 @@ Then, you can access the admin panel at http://localhost:8080/graphql/admin to p
 Sometimes, you will need to access the containers directly to perform tests, update snapshots or otherwise interact with the app outside of the code itself. To do so you can access the bash terminal of any container by running:
 - `docker-compose exec -it <service_name> /bin/bash`
 
+*Note that elsewhere in the docs where we mention 'container entrypoint', **this** is what we mean.*
+
 Available services are:
 - `django` (running the `django_container` container)
 - `react` (running the `react_container` container)
