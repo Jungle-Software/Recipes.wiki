@@ -10,8 +10,6 @@ In order to access the admin panel, you will need to create a super user in Djan
 and following the prompt.
 Then, you can access the admin panel at http://localhost:8080/graphql/admin to perform CRUD (create, read, update and delete) operations on any object/model locally.
 
-As you may have noticed, the PostgreSQL database, Django backend, and React frontend are all in separate containers. 
-
 ### Accessing Containers
 Sometimes, you will need to access the containers directly to perform tests, update snapshots or otherwise interact with the app outside of the code itself. To do so you can access the bash terminal of any container by running:
 - `docker-compose exec -it <service_name> /bin/bash`
