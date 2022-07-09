@@ -24,6 +24,6 @@ Available services are:
 *Note: To actually access the PostgreSQL database, you must also run `psql -U postgres` after entering the postgres container*
 
 You can also run a single command directly in the container using the following:
-- `docker-compose exec -it <service_name> <your_entire_command>`
+- `docker-compose exec <service_name> <your_entire_command>`
 
 (ex: `docker-compose exec django python manage.py createsuperuser`)
