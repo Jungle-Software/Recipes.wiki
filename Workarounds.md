@@ -4,5 +4,7 @@ This page is dedicated to storing some workarounds we had to use. Often times, w
 In Django 4.0+, `force_text` doesn't exist. Therefore, we simply need to replace the 2 usages of it in the graphene_django library.
 Possibly fixed by using release `graphene-django==3.0.0b7` (which has been in beta for 1 year though...)
 
+*The only file in which this has to be done is `<python_installation>/site-packages/graphene_django/utils/utils.py`*
+
 ### Using CI=false during the build
 When CI is true, since the compilation succeeds with warnings, the Github Actions workflow immediately shuts off and says the build fails. As a workaround we can use CI=false, which allows us to continue with CI despite the warnings. This may also be fixed in a future version of bootstrap (current: 5.1.3)
