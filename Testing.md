@@ -4,7 +4,7 @@ As this project is all about doing things 'the right way', we take our testing s
 - end-to-end (e2e) testing
 
 ## Front-end unit testing
-- `npm run test` (from the react container entrypoint)
+- `npm run test` (from the [react container entrypoint](https://github.com/Jungle-Software/JSuite/wiki/Getting-Started#accessing-containers))
 
 For these, we use React's testing library (`from "@testing-library/react"`). 
 The purpose of these tests is to ensure that every component being rendered does so as intended. This means that given certain props (or in some cases none), the component renders the correct information. We must also ensure that certain functions are called when certain buttons are pressed etc.
@@ -124,7 +124,7 @@ it("given items, renders a list of buttons (one for each item)", async () => {
 As you can see, in the event where the prop is a known type (in this case, a list of 'Item'), we can simply pass them directly as static variables for testing, just to make sure the component renders properly with the passed info!
 
 ## Back-end unit testing
-- `python manage.py test` (from the django container entrypoint)
+- `python manage.py test` (from the [django container entrypoint](https://github.com/Jungle-Software/JSuite/wiki/Getting-Started#accessing-containers))
 
 For these, we use snapshot testing for Django (`from snapshottest.django import TestCase`)
 The purpose of these tests is to make sure our graphql endpoints are returning the proper response given any request. These should be located in a `tests` folder in the app being tested. In Django, the naming convention for tests is that the test suite file MUST start with 'test'. In our case, we have 2 different test suites for the GraphQL schemas (queries and mutations, named `test_queries` and `test_mutations`). 
@@ -176,8 +176,8 @@ def insert_data():
 ## E2E testing
 
 Finally we have end-to-end testing (aka e2e).
-- `npm run cy:open` (from the react container entrypoint, to open cypress)
-- `npm run cy:e2e` (from the react container entrypoint, to only run the tests)
+- `npm run cy:open` (from the [react container entrypoint](https://github.com/Jungle-Software/JSuite/wiki/Getting-Started#accessing-containers), to open cypress)
+- `npm run cy:e2e` (from the [react container entrypoint](https://github.com/Jungle-Software/JSuite/wiki/Getting-Started#accessing-containers), to only run the tests)
 
 *If these commands do not work in the container, try running them from your device.*
 
@@ -273,8 +273,8 @@ As you may have noticed in the previous section, when we intercept a request, we
 
 ## Test coverage
 I hope you are comfortable with the topics of this document, because without proper understanding of our testing workflow it will be difficult to contribute adequately to the project! This is due to the fact that we enforce a certain level of code coverage that tests should cover in order to pass the CI (continuous integration) pipeline. Fortunately, you can easily check your tests' code coverage by running the following:
-- React (from react container root)
+- React (from [react container entrypoint](https://github.com/Jungle-Software/JSuite/wiki/Getting-Started#accessing-containers))
 	- `npm run test:coverage`
-- Django (from django container root)
+- Django (from [django container entrypoint](https://github.com/Jungle-Software/JSuite/wiki/Getting-Started#accessing-containers))
 	- `coverage run --source='.' manage.py test` 
 	- `coverage report`
