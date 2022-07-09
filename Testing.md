@@ -192,7 +192,7 @@ I will still give you an example though:
 
 describe('your page', () => {
 
-	const apiUrl = Cypress.env('apiUrl') + '/recipes';
+	const apiUrl = Cypress.env('apiUrl') + '/yourapp';  // Note that this 'yourapp' is the api endpoint, unlike in cy.visit (where it is the app url)
 	
 	  
 	beforeEach(() => {
