@@ -129,7 +129,7 @@ As you can see, in the event where the prop is a known type (in this case, a lis
 For these, we use snapshot testing for Django (`from snapshottest.django import TestCase`)
 The purpose of these tests is to make sure our graphql endpoints are returning the proper response given any request. These should be located in a `tests` folder in the app being tested. In Django, the naming convention for tests is that the test suite file MUST start with 'test'. In our case, we have 2 different test suites for the GraphQL schemas (queries and mutations, named `test_queries` and `test_mutations`). 
 
-- https://docs.graphene-python.org/projects/django/en/latest/testing/
+- https://docs.graphene-python.org/en/v2.1.9/testing/
 
 Sometimes, you will need to create backend functions that are not directly part of GraphQL (like helpers or other utils). In this case, to create a new test suite, you can do so following Django's standard.
 
