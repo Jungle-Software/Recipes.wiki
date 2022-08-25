@@ -93,7 +93,7 @@ it("renders dev error given a bad request", async () => {
     </MockedProvider>
   );
 
-  const devErrorMessage = await findByText("fuck");
+  const devErrorMessage = await findByText("someWord");
   expect(devErrorMessage).toBeInTheDocument();
 });
 ```
