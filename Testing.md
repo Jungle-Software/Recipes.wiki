@@ -40,8 +40,8 @@ it("when button is clicked, call handleClick", async () => {
     />
   );
 
-  const button1 = await findByText("Test Recipe 1");
-  fireEvent.click(recipeButton1);
+  const button1 = await findByText("My button text");
+  fireEvent.click(button1);
 
   expect(doTheThing).toBeCalledTimes(1);
 });
