@@ -8,7 +8,7 @@ Now, you can access the app by navigating to http://localhost:3000/ in your brow
 In order to access the admin panel, you will need to create a super user in Django. You can do so by running the following command:
 - `docker-compose exec django python manage.py createsuperuser` 
 and following the prompt.
-Then, you can access the admin panel at http://localhost:8080/graphql/admin to perform CRUD (create, read, update and delete) operations on any object/model locally.
+Then, you can access the admin panel at http://localhost:8080/admin/ to perform CRUD (create, read, update and delete) operations on any object/model locally.
 
 ### Accessing Containers
 Sometimes, you will need to access the containers directly to perform tests, update snapshots or otherwise interact with the app outside of the code itself. To do so you can access the bash terminal of any container by running:
