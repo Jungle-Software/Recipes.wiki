@@ -10,7 +10,7 @@ For this project we use Django on the server side with GraphQL as the query lang
 - https://docs.graphene-python.org/en/v2.1.9/api/
 
 ##### File structure
-Backend file structure follows Django's standards (each main folder in the backend root is either an app or the general project folder). With the use of GraphQL, we introduce and extra folder, at the app level, which contains all the schema information which pertains to this app (schema, mutations, queries, types). Tests are found in their own folder as well at the app level. 
+Backend file structure follows Django's standards (each main folder in the backend root is either an app or the general project folder). With the use of GraphQL, we introduce and extra folder, at the app level, which contains all the schema information which pertains to this app (schema, mutations, queries, types). Tests are found in their own folder as well at the app level. For data seeding, we introduce a new folder called "fixtures" (the naming is important) in each application, which will contain one or many .json files containing the exact data the system will be loaded with upon container initialization.
 
 #### Frontend
 In the frontend we use React (and React Router), with Bootstrap and Styled Components for aesthetics. One important thing to note is that this project uses Typescript and not vanilla Javascript. If you are not familiar with Typescript, I highly recommend you read up on it quickly. Essentially, it just means that our code is more 'explicit', in that Typescript is a strongly typed programming language unlike Javascript.
