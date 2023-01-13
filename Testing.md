@@ -144,10 +144,11 @@ from graphene.test import Client
 [...]
 
 class YourModelQueryTestCase(TestCase):  
+    fixtures = ["path/to/fixture.json"]
+
     def setUp(self):  
         self.client = Client(schema)  
         self.maxDiff = None  
-        insert_data()  
   
     def test_all_objects(self):  
         response = self.client.execute("""  
@@ -164,15 +165,7 @@ Then, in the `snapshots` folder, make sure the new snapshot (`snap_<test suite n
 
 
 #### Mocking data
-As with all testing, we are not actually using production data and thus must create mock data for our tests. This is done in the `setUp` method of the test suite. To insert test data to the test database, simply run a function inside the `setUp` method that creates entries:
-
-```
-def insert_data():  
-    YourModel.objects.create(  
-        title="Test1",  
-        description="My first test!""
-    )
-```
+As with all testing, we are not actually using production data and thus must create mock data for our tests. This is done using fixtures that are loaded into the testing database. **It is important to note that these fixtures, although similar to the seeding data, are locating in different places and are only used for testing.** 
 
 ## E2E testing
 
@@ -182,7 +175,7 @@ Finally we have end-to-end testing (aka e2e).
 
 *If these commands do not work in the container, try running them from your device.*
 
-Unlike the unit tests from previous sections, e2e testing is a form of integration testing, which aims to make sure that all of our components (or units) all work together as expected (now that we know each of them function individually). These tests are *completely* separate from our frontend source code (as you may have noticed, the e2e tests located in `jsuite-frontend/cypress/e2e` are written in vanilla JS.) Your tests belong in the e2e folder, with a sub folder for whichever app you are working on.
+Unlike the unit tests from previous sections, e2e testing is a form of integration testing, which aims to make sure that all of our components (or units) all work together as expected (now that we know each of them function individually). These tests are *completely* separate from our frontend source code (as you may have noticed, the e2e tests located in `jsuite-frontend/cypress/e2e` are written in vanilla JS.) The only reason they are located in the same directory as jsuite-frontend is because they share node packages. Your tests belong in the e2e folder, with a sub folder for whichever app you are working on.
 
 #### Writing tests
 Cypress test suites must all start with the 'describe' function. Optionally, you can define functions to be run before every test in the suite (with 'beforeEach'). Anyway, I will stop with these very specific definitions for now, as the Cypress documentation is quite extensive and of high quality. *An important thing to note is that for Cypress tests to work, you must make sure to have ids on your html elements, so that Cypress can access them.*
@@ -192,18 +185,6 @@ I will still give you an example though:
 /// <reference types="cypress" />
 
 describe('your page', () => {
-
-	const apiUrl = Cypress.env('apiUrl') + '/yourapp';  // Note that this 'yourapp' is the api endpoint, unlike in cy.visit (where it is the app url)
-	
-	  
-	beforeEach(() => {
-		cy.intercept('POST', apiUrl, (req) => {
-			if (hasOperationName(req, 'MyOperationName')) {
-				req.alias = 'AllObjectsResponse'
-				req.reply({ fixture: 'Objects/allObjects'})
-			}
-		})
-	})
 	  
 	it('prompts the user to select an item', () => {	
 		cy.visit('/yourapp')		
@@ -229,48 +210,9 @@ describe('your page', () => {
 Here, notice that each tests would make use of several components. For example, the selector buttons and the view are two separate components, and we are checking to see that once a selector button is pressed, the view will display the appropariate item.
 ***Cypress provides a very cool GUI toolkit which helps you debug your e2e tests and show exactly what is going on and what the tests are looking for, based on the code you wrote. I encourage you to use it if tests are not behaving like you expect them to. ***
 
-#### Intercepting requests
-Because this is a testing tool, we do not want to make actual requests to the back-end. Instead, we use Cypress's `intercept` function, to intercept any outgoing requests:
-```
-beforeEach(() => {
-	cy.intercept('POST', requestURL, (req) => {
-		if (hasOperationName(req, 'MyOperationName')) {
-			req.alias = 'AllObjectsResponse'
-			req.reply({ fixture: 'Objects/allObjects'})
-		}
-	})
-})
-```
-*Here, operation name is the name given to the query when it is made. For example, in a component I may make the query as follows*:
-```
-export const ALL_RECIPES_QUERY = gql`
-	query MyOperationName{
-		allObjects {
-			id
-			title
-		}
-	}
-`;
-```
+#### Mock data
+Since we are testing our apps end-to-end, we must make sure that there is data in the database to query and we know what values to validate. To solve this, the Django container will always make sure to seed the data of all applications. It is therefore important not to change this default data, unless you want to change all other tests accordingly. As seen in the file structure section, each application should have a "fixtures" folder, where the desired seeding data is located. When writing your e2e tests, this data is the data you should be validating, and it will always be the same (have the same id, creation date, etc.) 
 
-#### Using mock data with intercepts
-As you may have noticed in the previous section, when we intercept a request, we can also reply with some expected response (hence the importance of solid backend unit testing). We can store this expected response in the fixtures folder. In this case, the fixture used will be `Objects/allObjects.json`, which may look something like this:
-```
-{
-	"data": {
-		"allObjects": [
-			{		
-				"id": "1",
-				"title": "Cypress Mock Object"
-			},			
-			{			
-				"id": "2",				
-				"title": "Cypress Mock Object 2"
-			}			
-		]	
-	}
-}
-```
 
 ## Test coverage
 I hope you are comfortable with the topics of this document, because without proper understanding of our testing workflow it will be difficult to contribute adequately to the project! This is due to the fact that we enforce a certain level of code coverage that tests should cover in order to pass the CI (continuous integration) pipeline. Fortunately, you can easily check your tests' code coverage by running the following:
